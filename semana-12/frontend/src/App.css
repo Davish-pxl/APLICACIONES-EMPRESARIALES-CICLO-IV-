@@ -1,5 +1,82 @@
 /* frontend/src/App.css */
 
+/* Navegación entre vistas */
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e1e8ed;
+  padding: 16px 24px 0;
+  text-align: left;
+}
+
+.app-topbar-content {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.app-brand {
+  color: #1e293b;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.app-navigation {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.app-navigation-link {
+  color: #475569;
+  border-bottom: 3px solid transparent;
+  padding: 10px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.app-navigation-link:hover {
+  color: #1d4ed8;
+  background-color: #f8fafc;
+}
+
+.app-navigation-link[aria-current="page"] {
+  color: #1d4ed8;
+  border-bottom-color: #3498db;
+}
+
+.view-container {
+  width: calc(100% - 32px);
+  box-sizing: border-box;
+}
+
+.view-panel {
+  text-align: left;
+}
+
+.view-title {
+  color: #1e293b;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #3498db;
+}
+
+.view-title.investigation-title {
+  border-bottom-color: #10b981;
+}
+
+.investigation-calculation {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
 /* Contenedor Principal */
 .container {
   max-width: 900px;
@@ -349,4 +426,27 @@
 .form-campo textarea::placeholder {
   color: #94a3b8;
   font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .app-topbar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .view-container {
+    width: calc(100% - 16px);
+    padding: 18px;
+    margin: 16px auto;
+  }
+
+  .item-producto {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .badges-container {
+    flex-wrap: wrap;
+  }
 }

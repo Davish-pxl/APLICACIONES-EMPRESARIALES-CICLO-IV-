@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'corsheaders', #En el archivo config/settings.py, dentro de la lista INSTALLED_APPS, agregamos 'corsheaders' para registrar la aplicación en Django.
     'django_extensions',
     'core',
     'reservas',
@@ -45,6 +46,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware', #agregamos 'corsheaders.middleware.CorsMiddleware' en la parte superior de la lista MIDDLEWARE (antes de CommonMiddleware) para que intercepte las peticiones entrantes e incluya los encabezados CORS en las respuestas.
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -125,3 +127,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+#
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5173',
+]
