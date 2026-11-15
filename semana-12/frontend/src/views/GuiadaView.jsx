@@ -7,9 +7,7 @@ function GuiadaView() {
 
   return (
     <>
-      <header className="app-header">
-        <h1 className="view-title">Sistema de Gestión Empresarial - Utilería</h1>
-      </header>
+      <h1 className="view-title">Parte guiada</h1>
 
       <div className="card-calculo">
         <p><strong>Precio base del producto:</strong> S/ {precioBase.toFixed(2)}</p>

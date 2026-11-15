@@ -27,6 +27,10 @@ npm run dev
 
 Abrir `http://localhost:5173/`.
 
+## Interfaz
+
+El frontend comparte un menú lateral adaptable entre las secciones de **Gestión** y **Prácticas**. La selección se mantiene en la ruta hash; las vistas no activas permanecen ocultas para conservar su estado, y la práctica S12 consulta la API solo cuando está seleccionada.
+
 ## Qué se hizo
 
 | Ejercicio | Contenido |

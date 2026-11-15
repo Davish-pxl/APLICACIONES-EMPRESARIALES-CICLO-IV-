@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { categorias, pedidos, productos, productosIndependientes } from './datos'
+import AppLayout from './components/AppLayout'
 import CategoriasView from './views/CategoriasView'
 import CatalogoGeneralView from './views/CatalogoGeneralView'
 import GuiadaView from './views/GuiadaView'
@@ -10,20 +11,32 @@ import PracticaView from './views/PracticaView'
 import ProductosView from './views/ProductosView'
 import ListaPractica from './practica/ListaPractica' // ejercicio 4 lab 12
 
-const views = [
-  { path: '/practica-s12', label: 'Práctica S12', component: ListaPractica }, //Crea una nueva navegación para lab 12
-  { path: '/practica', label: 'Práctica S11', component: PracticaView },
-  { path: '/guiada', label: 'Parte guiada', component: GuiadaView },
-  { path: '/productos', label: 'Productos', component: ProductosView },
-  { path: '/pedidos', label: 'Pedidos', component: PedidosView },
-  { path: '/presupuesto', label: 'Presupuesto e IGV', component: PresupuestoView },
-  { path: '/catalogo-general', label: 'Catálogo general', component: CatalogoGeneralView },
-  { path: '/categorias', label: 'Categorías', component: CategoriasView },
+const groups = [
+  {
+    label: 'Gestión',
+    items: [
+      { path: '/productos', label: 'Productos', component: ProductosView },
+      { path: '/pedidos', label: 'Pedidos', component: PedidosView },
+      { path: '/presupuesto', label: 'Presupuesto e IGV', component: PresupuestoView },
+      { path: '/catalogo-general', label: 'Catálogo general', component: CatalogoGeneralView },
+      { path: '/categorias', label: 'Categorías', component: CategoriasView },
+    ],
+  },
+  {
+    label: 'Prácticas',
+    items: [
+      { path: '/practica-s12', label: 'Práctica S12', component: ListaPractica },
+      { path: '/practica', label: 'Práctica S11', component: PracticaView },
+      { path: '/guiada', label: 'Parte guiada', component: GuiadaView },
+    ],
+  },
 ]
+
+const views = groups.flatMap((group) => group.items)
 
 function getCurrentPath() {
   const path = window.location.hash.slice(1)
-  return views.some((view) => view.path === path) ? path : views[0].path
+  return views.some((view) => view.path === path) ? path : '/practica-s12'
 }
 
 function App() {
@@ -50,30 +63,19 @@ function App() {
     setListaCategorias([...listaCategorias, { id: siguienteId, ...nueva, productos: [] }])
   }
 
-  return (
-    <div className="app-shell">
-      <header className="app-topbar">
-        <div className="app-topbar-content">
-          <div className="app-brand">Sistema de Gestión Empresarial - Utilería</div>
-          <nav className="app-navigation" aria-label="Secciones principales">
-            {views.map((view) => (
-              <a
-                key={view.path}
-                href={`#${view.path}`}
-                className="app-navigation-link"
-                aria-current={currentPath === view.path ? 'page' : undefined}
-              >
-                {view.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
+  const currentLabel = views.find((view) => view.path === currentPath).label
 
-      <main className="container view-container">
+  useEffect(() => {
+    document.title = `${currentLabel} — Utilería`
+  }, [currentLabel])
+
+  return (
+    <AppLayout groups={groups} currentPath={currentPath} currentLabel={currentLabel}>
+      <main className="view-container">
         {views.map(({ path, component: View }) => (
           <section key={path} className="view-panel" hidden={currentPath !== path}>
             <View
+              active={currentPath === path}
               listaProductos={listaProductos}
               listaCategorias={listaCategorias}
               pedidos={pedidos}
@@ -84,7 +86,7 @@ function App() {
           </section>
         ))}
       </main>
-    </div>
+    </AppLayout>
   )
 }
 

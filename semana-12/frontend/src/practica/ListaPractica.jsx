@@ -9,8 +9,9 @@ import { useState, useEffect } from 'react'
 // Ejercicio 3: se importa la instancia de Axios creada en src/api.js
 // (baseURL y timeout centralizados en un solo archivo).
 import api from '../api'
+import Tarjeta from '../components/Tarjeta'
 
-function ListaPractica() {
+function ListaPractica({ active }) {
   // Ejercicio 4: estado donde se guarda la lista que llega de la API
   const [categorias, setCategorias] = useState([])
 
@@ -36,6 +37,8 @@ function ListaPractica() {
   // Ejercicio 8: se envía ?search= con params y el arreglo [buscar] hace que
   // la lista se recargue cada vez que cambia el texto.
   useEffect(() => {
+    if (!active) return
+
     const cargar = async () => {
       try {
         const respuesta = await api.get('/categorias/', {
@@ -51,7 +54,7 @@ function ListaPractica() {
       }
     }
     cargar()
-  }, [buscar])
+  }, [buscar, active])
 
   // Ejercicio 6: petición POST. Si sale bien (201) se agrega respuesta.data
   // al estado con un arreglo nuevo. Si el serializer rechaza el dato (400),
@@ -114,65 +117,129 @@ function ListaPractica() {
   }
 
   return (
-    <div>
-      <h2>Categorías</h2>
+    <div className="api-view">
+      <h1 className="view-title">Categorías de la API</h1>
 
       {/* Ejercicio 8: campo de búsqueda controlado */}
-      <input
-        placeholder="Buscar categoría..."
-        value={buscar}
-        onChange={(e) => setBuscar(e.target.value)}
-      />
+      <div className="api-toolbar">
+        <label className="form-campo api-search">
+          Buscar categoría
+          <input
+            type="search"
+            placeholder="Buscar categoría..."
+            value={buscar}
+            onChange={(e) => setBuscar(e.target.value)}
+          />
+        </label>
+      </div>
 
-      {/* Ejercicio 6: formulario controlado para crear (POST) */}
-      <form onSubmit={crear}>
-        <input
-          placeholder="Nombre"
-          value={nombre}
-          onChange={(e) => setNombre(e.target.value)}
-        />
-        <input
-          placeholder="Descripción"
-          value={descripcion}
-          onChange={(e) => setDescripcion(e.target.value)}
-        />
-        <button type="submit">Crear</button>
-      </form>
+      <Tarjeta titulo="Crear categoría">
+        <form className="form-grid api-create-form" onSubmit={crear}>
+          <label className="form-campo">
+            Nombre
+            <input
+              placeholder="Nombre"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+            />
+          </label>
+          <label className="form-campo">
+            Descripción
+            <input
+              placeholder="Descripción"
+              value={descripcion}
+              onChange={(e) => setDescripcion(e.target.value)}
+            />
+          </label>
+          <div className="api-form-action">
+            <button type="submit" className="btn-guardar">Crear</button>
+          </div>
+        </form>
+      </Tarjeta>
 
       {/* Ejercicio 6: mensaje de error recibido del serializer (400) */}
-      {errorForm && <p style={{ color: 'red' }}>{errorForm}</p>}
+      {errorForm && <p className="api-message api-message-error" role="alert">{errorForm}</p>}
 
       {/* Ejercicio 5: los tres estados de la pantalla (cargando, error, vacía) */}
-      {cargando && <p>Cargando...</p>}
-      {error && <p>No se pudo cargar la lista</p>}
+      {cargando && <p className="api-message" role="status">Cargando...</p>}
+      {error && <p className="api-message api-message-error" role="alert">No se pudo cargar la lista</p>}
       {!cargando && !error && categorias.length === 0 && (
-        <p>No hay categorías que mostrar</p>
+        <p className="alerta-vacio">No hay categorías que mostrar</p>
       )}
 
       {/* Ejercicio 4: lista con map() y key basada en el id */}
-      <ul>
-        {categorias.map((c) => (
-          <li key={c.id}>
-            {/* Ejercicio 7: botones Modificar (PATCH) y Eliminar (DELETE) */}
-            {editandoId === c.id ? (
-              <>
-                <input
-                  value={nombreEditado}
-                  onChange={(e) => setNombreEditado(e.target.value)}
-                />{' '}
-                <button onClick={() => guardarEdicion(c.id)}>Guardar</button>{' '}
-                <button onClick={() => setEditandoId(null)}>Cancelar</button>
-              </>
-            ) : (
-              <>
-                {c.nombre}{' '}
-                <button onClick={() => empezarEdicion(c)}>Modificar</button>{' '}
-                <button onClick={() => eliminar(c.id)}>Eliminar</button>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
+      {categorias.length > 0 && (
+        <div className="table-card">
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Descripción</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {categorias.map((c) => (
+                  <tr key={c.id}>
+                    <td>{c.id}</td>
+                    <td>
+                      {editandoId === c.id ? (
+                        <input
+                          aria-label={`Nombre de categoría ${c.id}`}
+                          value={nombreEditado}
+                          onChange={(e) => setNombreEditado(e.target.value)}
+                        />
+                      ) : c.nombre}
+                    </td>
+                    <td>{c.descripcion || '—'}</td>
+                    <td>
+                      <div className="table-actions">
+                        {editandoId === c.id ? (
+                          <>
+                            <button
+                              type="button"
+                              className="btn-guardar"
+                              onClick={() => guardarEdicion(c.id)}
+                            >
+                              Guardar
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-secundario"
+                              onClick={() => setEditandoId(null)}
+                            >
+                              Cancelar
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              className="btn-secundario"
+                              onClick={() => empezarEdicion(c)}
+                            >
+                              Modificar
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-secundario btn-peligro"
+                              onClick={() => eliminar(c.id)}
+                            >
+                              Eliminar
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
