@@ -1,0 +1,12 @@
+PS semana-13\src> python manage.py runserver
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+Django version 6.1.2, using settings 'config.settings'
+Starting development server at http://127.0.0.1:8000/
+
+[GET /api/] HTTP 200
+[GET /api/productos/] HTTP 200
+[GET /api/categorias/] HTTP 200
+[GET /api/pedidos/] HTTP 200

@@ -1,0 +1,8 @@
+PS semana-13\integrador> python manage.py runserver
+System check identified no issues (0 silenced).
+Starting development server at http://127.0.0.1:8000/
+
+[GET /api/prestadores/rubros/] HTTP 200
+[GET /api/prestadores/buscar/] HTTP 400
+[GET /api/usuarios/csrf/] HTTP 200
+[GET /api/administracion/revisiones/] HTTP 403
