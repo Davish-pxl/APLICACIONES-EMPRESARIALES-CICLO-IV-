@@ -1,3 +1,4 @@
+#Configura CORS
 """
 Django settings for config project.
 
@@ -38,14 +39,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'corsheaders',
+    'corsheaders', #En el archivo config/settings.py, dentro de la lista INSTALLED_APPS, agregamos 'corsheaders' para registrar la aplicación en Django.
     'django_extensions',
     'core',
+    'reservas',
     'utileria',
-    'catalogo',
-    'clientes',
-    'pedidos',
-    'pagos',
+    'catalogo',   # Ejercicio 6: productos y categorías-S13
+    'pedidos',    # Ejercicio 6: pedidos y detalles-S13
 ]
 
 MIDDLEWARE = [
@@ -112,9 +112,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'es-pe'
+LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'America/Lima'
+TIME_ZONE = 'UTC'
 
 USE_I18N = True
 

@@ -2,49 +2,32 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import { categorias, pedidos, productos, productosIndependientes } from './datos'
 import AppLayout from './components/AppLayout'
-import CategoriasPage from './pages/CategoriasPage'
-import CategoriasApiPage from './pages/CategoriasApiPage'
-import CatalogoGeneralPage from './pages/CatalogoGeneralPage'
-import PedidosPage from './pages/PedidosPage'
-import PresupuestoPage from './pages/PresupuestoPage'
-import ProductosPage from './pages/ProductosPage'
-import TipoComercioPage from './pages/TipoComercioPage'
-import ModulosRolesPage from './pages/ModulosRolesPage'
-import RequisitosPage from './pages/RequisitosPage'
-import ArquitecturaPage from './pages/ArquitecturaPage'
-import ReglasNegocioPage from './pages/ReglasNegocioPage'
-import EstructuraDjangoPage from './pages/EstructuraDjangoPage'
-import EstructuraReactPage from './pages/EstructuraReactPage'
-import RutasPage from './pages/RutasPage'
+import CategoriasView from './views/CategoriasView'
+import CatalogoGeneralView from './views/CatalogoGeneralView'
+import GuiadaView from './views/GuiadaView'
+import PedidosView from './views/PedidosView'
+import PresupuestoView from './views/PresupuestoView'
+import PracticaView from './views/PracticaView'
+import ProductosView from './views/ProductosView'
+import ListaPractica from './practica/ListaPractica' // ejercicio 4 lab 12
 
 const groups = [
   {
     label: 'Gestión',
     items: [
-      { path: '/productos', label: 'Productos', component: ProductosPage },
-      { path: '/categorias', label: 'Categorías', component: CategoriasPage },
-      { path: '/pedidos', label: 'Pedidos', component: PedidosPage },
-      { path: '/presupuesto', label: 'Presupuesto e IGV', component: PresupuestoPage },
-      { path: '/catalogo-general', label: 'Catálogo general', component: CatalogoGeneralPage },
+      { path: '/productos', label: 'Productos', component: ProductosView },
+      { path: '/pedidos', label: 'Pedidos', component: PedidosView },
+      { path: '/presupuesto', label: 'Presupuesto e IGV', component: PresupuestoView },
+      { path: '/catalogo-general', label: 'Catálogo general', component: CatalogoGeneralView },
+      { path: '/categorias', label: 'Categorías', component: CategoriasView },
     ],
   },
   {
-    label: 'API',
+    label: 'Prácticas',
     items: [
-      { path: '/categorias-api', label: 'Categorías (API)', component: CategoriasApiPage },
-    ],
-  },
-  {
-    label: 'Semana 13',
-    items: [
-      { path: '/s13-tipo-comercio', label: 'Ej. 1 · Tipo de comercio', component: TipoComercioPage },
-      { path: '/s13-modulos-roles', label: 'Ej. 2 · Módulos y roles', component: ModulosRolesPage },
-      { path: '/s13-requisitos', label: 'Ej. 3 · Requisitos', component: RequisitosPage },
-      { path: '/s13-arquitectura', label: 'Ej. 4 · Arquitectura y flujo', component: ArquitecturaPage },
-      { path: '/s13-reglas', label: 'Ej. 5 · Reglas de negocio', component: ReglasNegocioPage },
-      { path: '/s13-apps-django', label: 'Ej. 6 · Apps de Django', component: EstructuraDjangoPage },
-      { path: '/s13-estructura-react', label: 'Ej. 7 · Estructura de React', component: EstructuraReactPage },
-      { path: '/s13-rutas', label: 'Ej. 8 · Mapa de rutas', component: RutasPage },
+      { path: '/practica-s12', label: 'Práctica S12', component: ListaPractica },
+      { path: '/practica', label: 'Práctica S11', component: PracticaView },
+      { path: '/guiada', label: 'Parte guiada', component: GuiadaView },
     ],
   },
 ]
@@ -53,7 +36,7 @@ const views = groups.flatMap((group) => group.items)
 
 function getCurrentPath() {
   const path = window.location.hash.slice(1)
-  return views.some((view) => view.path === path) ? path : '/productos'
+  return views.some((view) => view.path === path) ? path : '/practica-s12'
 }
 
 function App() {

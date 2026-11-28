@@ -17,12 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
-from core.api_views import estructura_proyecto
-
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
+    path('reservas/', include('reservas.urls')),
     path('utileria/', include('utileria.urls')),
-    path('api/estructura/', estructura_proyecto, name='estructura_proyecto'),
     path('api/', include('utileria.urls_api')),
 ]
