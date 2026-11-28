@@ -1,0 +1,2 @@
+PS semana-13\integrador> python manage.py check
+System check identified no issues (0 silenced).
