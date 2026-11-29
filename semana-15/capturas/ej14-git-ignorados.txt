@@ -1,0 +1,8 @@
+PS semana-13> git check-ignore -v ...
+semana-13/frontend/.gitignore:10:node_modules	frontend/node_modules
+semana-13/frontend/.gitignore:11:dist	frontend/dist
+semana-13/.gitignore:4:db.sqlite3	src/db.sqlite3
+semana-13/integrador/frontend/.gitignore:10:node_modules	integrador/frontend/node_modules
+semana-13/integrador/frontend/.gitignore:11:dist	integrador/frontend/dist
+semana-13/integrador/.gitignore:7:db.sqlite3	integrador/db.sqlite3
+semana-13/integrador/.gitignore:8:media/	integrador/media
